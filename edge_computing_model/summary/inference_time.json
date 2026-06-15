@@ -1,0 +1,79 @@
+{
+  "device": "cuda",
+  "warmup": 50,
+  "runs": 100,
+  "results": {
+    "MobileNetV3-Small": {
+      "channel_risk": {
+        "mean_ms": 2.7822,
+        "std_ms": 0.4269
+      },
+      "fire": {
+        "mean_ms": 3.15,
+        "std_ms": 0.3761
+      },
+      "ice_covered": {
+        "mean_ms": 3.1661,
+        "std_ms": 0.3634
+      },
+      "normal": {
+        "mean_ms": 3.1027,
+        "std_ms": 0.3307
+      }
+    },
+    "MobileNetV2": {
+      "channel_risk": {
+        "mean_ms": 3.1102,
+        "std_ms": 0.3438
+      },
+      "fire": {
+        "mean_ms": 3.1504,
+        "std_ms": 0.3751
+      },
+      "ice_covered": {
+        "mean_ms": 2.94,
+        "std_ms": 0.6576
+      },
+      "normal": {
+        "mean_ms": 2.8503,
+        "std_ms": 0.3002
+      }
+    },
+    "EfficientNet-Lite0": {
+      "channel_risk": {
+        "mean_ms": 4.3807,
+        "std_ms": 0.4017
+      },
+      "fire": {
+        "mean_ms": 4.1842,
+        "std_ms": 0.3216
+      },
+      "ice_covered": {
+        "mean_ms": 4.2117,
+        "std_ms": 0.2725
+      },
+      "normal": {
+        "mean_ms": 4.4926,
+        "std_ms": 0.5649
+      }
+    },
+    "ResNet18": {
+      "channel_risk": {
+        "mean_ms": 1.81,
+        "std_ms": 0.7435
+      },
+      "fire": {
+        "mean_ms": 1.3773,
+        "std_ms": 0.1504
+      },
+      "ice_covered": {
+        "mean_ms": 1.3871,
+        "std_ms": 0.1729
+      },
+      "normal": {
+        "mean_ms": 1.391,
+        "std_ms": 0.1489
+      }
+    }
+  }
+}

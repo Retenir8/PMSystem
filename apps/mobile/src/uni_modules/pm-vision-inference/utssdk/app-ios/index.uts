@@ -1,0 +1,41 @@
+const unsupportedPayload = (message : string) : string => {
+  return JSON.stringify({
+    supported: false,
+    status: "unsupported",
+    platform: "app-ios",
+    runtime: "native-fallback",
+    modelFormat: "onnx",
+    supportsSingleImage: false,
+    supportsRealtime: false,
+    message,
+  });
+};
+
+export function getVisionCapabilityJson(): string {
+  return unsupportedPayload("当前插件首期只实现了 Android 端侧推理，iOS 端尚未接入。");
+}
+
+export function warmupVisionClassifierJson(_configJson : string): string {
+  return unsupportedPayload("当前插件首期只实现了 Android 端侧推理，iOS 端尚未接入。");
+}
+
+export function classifyHazardImageJson(_optionsJson : string): string {
+  return JSON.stringify({
+    supported: false,
+    status: "unsupported",
+    platform: "app-ios",
+    runtime: "native-fallback",
+    modelId: "",
+    modelFormat: "onnx",
+    imageAssetId: null,
+    title: "",
+    latencyMs: 0,
+    topPrediction: null,
+    predictions: [],
+    inputWidth: 0,
+    inputHeight: 0,
+    analyzedAt: new Date().toISOString(),
+    message: "当前插件首期只实现了 Android 端侧推理，iOS 端尚未接入。",
+    error: "unsupported_platform",
+  });
+}

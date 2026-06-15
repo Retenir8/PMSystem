@@ -1,0 +1,41 @@
+const unsupportedPayload = (message : string) : string => {
+  return JSON.stringify({
+    supported: false,
+    status: "unsupported",
+    platform: "h5",
+    runtime: "web-fallback",
+    modelFormat: "onnx",
+    supportsSingleImage: false,
+    supportsRealtime: false,
+    message,
+  });
+};
+
+export function getVisionCapabilityJson(): string {
+  return unsupportedPayload("H5 端不支持 Android 原生 ONNX 端侧推理，请在 Android App 真机中运行。");
+}
+
+export function warmupVisionClassifierJson(_configJson : string): string {
+  return unsupportedPayload("当前运行环境不支持预热 Android 原生视觉模型。");
+}
+
+export function classifyHazardImageJson(_optionsJson : string): string {
+  return JSON.stringify({
+    supported: false,
+    status: "unsupported",
+    platform: "h5",
+    runtime: "web-fallback",
+    modelId: "",
+    modelFormat: "onnx",
+    imageAssetId: null,
+    title: "",
+    latencyMs: 0,
+    topPrediction: null,
+    predictions: [],
+    inputWidth: 0,
+    inputHeight: 0,
+    analyzedAt: new Date().toISOString(),
+    message: "H5 端不支持 Android 原生 ONNX 端侧推理，请在 Android App 真机中运行。",
+    error: "unsupported_platform",
+  });
+}

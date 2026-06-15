@@ -1,0 +1,11 @@
+export function getVisionCapabilityJson(): string {
+  return PMVisionInferenceNative.getVisionCapabilityJson();
+}
+
+export function warmupVisionClassifierJson(configJson : string): string {
+  return PMVisionInferenceNative.warmupVisionClassifierJson(configJson);
+}
+
+export function classifyHazardImageJson(optionsJson : string): string {
+  return PMVisionInferenceNative.classifyHazardImageJson(optionsJson);
+}

@@ -1,0 +1,5 @@
+export type GetVisionCapabilityJson = () => string;
+
+export type WarmupVisionClassifierJson = (configJson : string) => string;
+
+export type ClassifyHazardImageJson = (optionsJson : string) => string;

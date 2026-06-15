@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.python-version
+services/backend/.env
+services/backend/pg_data/
+
+# Test and coverage output
+coverage/
+htmlcov/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+
+# HBuilderX / uni-app generated output
+.hbuilderx/
+unpackage/
+
+# Backend runtime uploads. Keep the versioned Jinan demo fixtures.
+services/backend/static/uploads/*
+!services/backend/static/uploads/jinan/
+!services/backend/static/uploads/jinan/**
+
+# Edge-model training data and generated artifacts
+*.pth
+edge_computing_model/workspace.zip
+edge_computing_model/mobilenet/dataset/
+edge_computing_model/mobilenet/quality_dataset/
+edge_computing_model/lightweight_classification/outputs/

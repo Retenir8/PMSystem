@@ -1,0 +1,44 @@
+services:
+  db:
+    build: .
+    container_name: pmsystem_db
+    environment:
+      POSTGRES_USER: ${PMSYSTEM_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${PMSYSTEM_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${PMSYSTEM_DB_NAME:-pmsystem}
+    ports:
+      - "${PMSYSTEM_DB_PORT:-5433}:5432"
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${PMSYSTEM_DB_USER:-postgres} -d ${PMSYSTEM_DB_NAME:-pmsystem}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  init-db:
+    image: python:3.11-slim
+    container_name: pmsystem_db_init
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PMSYSTEM_DB_USER: ${PMSYSTEM_DB_USER:-postgres}
+      PMSYSTEM_DB_PASSWORD: ${PMSYSTEM_DB_PASSWORD:-postgres}
+      PMSYSTEM_DB_NAME: ${PMSYSTEM_DB_NAME:-pmsystem}
+      PMSYSTEM_DB_HOST: db
+      PMSYSTEM_DB_PORT: 5432
+      PMSYSTEM_DATABASE_ECHO: ${PMSYSTEM_DATABASE_ECHO:-false}
+      PMSYSTEM_PGVECTOR_DIMENSIONS: ${PMSYSTEM_PGVECTOR_DIMENSIONS:-1536}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+      alembic upgrade head"
+    restart: "no"

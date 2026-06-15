@@ -1,0 +1,14 @@
+{
+  "id": "pm-vision-inference",
+  "displayName": "PM Vision Inference",
+  "version": "0.1.0",
+  "description": "UTS Android vision inference plugin for single-image hazard classification with ONNX Runtime.",
+  "keywords": [
+    "uts",
+    "android",
+    "onnx",
+    "vision",
+    "inference"
+  ],
+  "uni_modules": {}
+}
